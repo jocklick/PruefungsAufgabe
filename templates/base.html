@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}BZ2026{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>BZ2026  Klinisches Studienportal</h1>
+    </header>
+
+    <nav>
+
+    {% if session.get("benutzer_id") %}
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('probanden') }}">
+            Probanden
+        </a>
+
+        <a href="{{ url_for('proband_neu') }}">
+            Neuer Proband
+        </a>
+
+        <form action="{{ url_for('logout') }}"
+              method="POST">
+
+            <button type="submit">
+                Abmelden
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}">
+            Anmeldung
+        </a>
+
+    {% endif %}
+
+    </nav>
+
+    <main>
+
+        {% for message in get_flashed_messages() %}
+
+            <p class="meldung">{{ message }}</p>
+
+        {% endfor %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>BZ2026 | Klinisches Studienportal</p>
+    </footer>
+
+</body>
+
+</html>

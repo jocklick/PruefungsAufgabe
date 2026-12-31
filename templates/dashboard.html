@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | BZ2026 Studienportal{% endblock %}
+
+{% block content %}
+
+<h2>Willkommen, {{ username }}!</h2>
+
+<p>Übersicht Ihrer Studienaktivitäten</p>
+
+<div class="dashboard-info">
+
+    <div class="info-card">
+        <span>Benutzerrolle</span>
+        <p>{{ rolle }}</p>
+    </div>
+
+    <div class="info-card">
+        <span>Studienstandort</span>
+        <p>{{ standort }}</p>
+    </div>
+
+</div>
+
+<h2>Probandenverwaltung</h2>
+
+<div class="dashboard-menu">
+
+    <a href="{{ url_for('proband_neu') }}"
+       class="dashboard-card">
+
+        <h3>Proband erfassen</h3>
+
+        <p>Neue Studienteilnehmer anlegen.</p>
+
+        <span class="card-link">
+            Zur Erfassung &rarr;
+        </span>
+
+    </a>
+
+    <a href="{{ url_for('probanden') }}"
+       class="dashboard-card">
+
+        <h3>Probanden anzeigen</h3>
+
+        <p>Vorhandene Studienteilnehmer einsehen.</p>
+
+        <span class="card-link">
+            Zur Übersicht &rarr;
+        </span>
+
+    </a>
+
+</div>
+
+<h2>Klinische Studiendaten</h2>
+
+<div class="info-card">
+
+    <h3>CRF und Messungen</h3>
+
+    <p>
+        Wählen Sie einen Probanden aus der
+        Probandenübersicht, um klinische Daten
+        zu erfassen.
+    </p>
+
+</div>
+
+{% endblock %}
+

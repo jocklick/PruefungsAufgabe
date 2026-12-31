@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+
+{% block title %}Probandenübersicht | BZ2026{% endblock %}
+
+{% block content %}
+
+<h2>Probandenübersicht</h2>
+
+<p>Studienstandort: {{ standort }}</p>
+
+<div class="dashboard-info">
+
+    <div class="info-card">
+        <span>Erfasste Probanden</span>
+        <p>{{ anzahl }}</p>
+    </div>
+
+    <div class="info-card">
+        <span>Studie</span>
+        <p>BZ2026</p>
+    </div>
+
+</div>
+
+{% if probanden %}
+
+<div class="table-container">
+
+    <table class="probanden-table">
+
+        <thead>
+            <tr>
+                <th>Pseudonym</th>
+                <th>Nachname</th>
+                <th>Vorname</th>
+                <th>Strasse</th>
+                <th>PLZ</th>
+                <th>Ort</th>
+                <th>Geschlecht</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for proband in probanden %}
+
+            <tr>
+                <td>{{ proband.pseudonym }}</td>
+
+                <td>{{ proband.nachname }}</td>
+
+                <td>{{ proband.vorname }}</td>
+                <td>{{ proband.strasse }}</td>
+                <td>{{ proband.plz }}</td>
+                <td>{{ proband.ort }}</td>
+                <td>{{ proband.geschlecht }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<p class="meldung">
+    Es wurden noch keine Probanden erfasst.
+</p>
+
+{% endif %}
+
+<div class="action-menu">
+
+    <a class="btn"
+       href="{{ url_for('proband_neu') }}">
+        Neuen Probanden erfassen
+    </a>
+
+    <a class="btn btn-secondary"
+       href="{{ url_for('dashboard') }}">
+        Zurück zum Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
+

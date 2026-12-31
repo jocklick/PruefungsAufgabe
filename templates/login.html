@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}Anmeldung | BZ2026 Studienportal{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <h2>Anmeldung</h2>
+
+    <p class="login-description">
+        Willkommen im klinischen Studienportal BZ2026.
+    </p>
+
+    <form action="{{ url_for('login') }}" method="POST">
+
+        <div class="form-group">
+
+            <label for="username">Benutzername</label>
+
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Benutzername eingeben"
+                   autocomplete="username"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="password">Passwort</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Passwort eingeben"
+                   autocomplete="current-password"
+                   required>
+
+        </div>
+
+        <button type="submit" class="login-button">
+            Anmelden
+        </button>
+
+    </form>
+
+    <p class="login-description">
+        Zugang für autorisierte Studienmitarbeiter
+    </p>
+
+</div>
+
+{% endblock %}

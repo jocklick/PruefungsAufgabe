@@ -1,0 +1,97 @@
+# Alternative Darstellung und Bestätigung der eingegebenen Daten.
+{% extends "base.html" %}
+
+{% block title %}Probandendaten überprüfen{% endblock %}
+
+{% block content %}
+
+<div class="erfassung-container">
+
+    <h2>Probandendaten überprüfen</h2>
+
+    <p>
+        Bitte überprüfen Sie die eingegebenen Daten
+        vor der endgültigen Speicherung.
+    </p>
+
+    <table class="kontroll-tabelle">
+
+        <tr>
+            <th>Nachname</th>
+            <td>{{ daten.nachname }}</td>
+        </tr>
+
+        <tr>
+            <th>Vorname</th>
+            <td>{{ daten.vorname }}</td>
+        </tr>
+
+        <tr>
+            <th>Alter</th>
+            <td>{{ daten.alter }} Jahre</td>
+        </tr>
+
+        <tr>
+            <th>Geschlecht</th>
+            <td>{{ daten.geschlecht }}</td>
+        </tr>
+
+        <tr>
+            <th>Straße</th>
+            <td>{{ daten.strasse }}</td>
+        </tr>
+
+        <tr>
+            <th>Postleitzahl</th>
+            <td>{{ daten.plz }}</td>
+        </tr>
+
+        <tr>
+            <th>Ort</th>
+            <td>{{ daten.ort }}</td>
+        </tr>
+
+        <tr>
+            <th>Telefon</th>
+            <td>{{ daten.telefon }}</td>
+        </tr>
+
+        <tr>
+            <th>E-Mail</th>
+            <td>{{ daten.email }}</td>
+        </tr>
+
+        <tr>
+            <th>Studienstandort</th>
+            <td>{{ session.standort_id }}</td>
+        </tr>
+
+        <tr>
+            <th>Erfasser</th>
+            <td>{{ session.username }}</td>
+        </tr>
+
+    </table>
+
+    <p>Die Daten wurden noch nicht gespeichert.</p>
+
+    <form action="{{ url_for('proband_pruefen') }}"
+          method="POST">
+
+        <button type="submit"
+                name="aktion"
+                value="korrigieren">
+            Daten korrigieren
+        </button>
+
+        <button type="submit"
+                name="aktion"
+                value="bestaetigen">
+            Bestätigen und speichern
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

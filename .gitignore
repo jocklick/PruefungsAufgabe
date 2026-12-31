@@ -8,3 +8,4 @@ backups/
 /config.py
 /database.py
 /rest_password.py
+/test_database.py

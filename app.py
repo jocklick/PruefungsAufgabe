@@ -283,10 +283,7 @@ def proband_neu():
         ):
             flash("Bitte überprüfen Sie Ihre Eingaben.")
 
-            return render_template(
-                "proband_neu.html",
-                daten=daten
-            ), 400
+            return render_template("proband_neu.html", daten=daten), 400
 
         # Noch keine Speicherung in MySQL
         session["proband_entwurf"] = daten

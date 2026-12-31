@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Probandendetails | BZ2026
+{% endblock %}
+
+{% block content %}
+
+<h2>Probandendetails</h2>
+
+<p>Übersicht der erfassten Probandendaten</p>
+
+<div class="dashboard-info">
+
+    <div class="info-card">
+        <span>Pseudonym</span>
+        <p>{{ proband.pseudonym }}</p>
+    </div>
+
+    <div class="info-card">
+        <span>Studienstandort</span>
+        <p>{{ proband.standort_id }}</p>
+    </div>
+
+    <div class="info-card">
+        <span>Anzahl der CRFs</span>
+        <p>{{ crfs | length }}</p>
+    </div>
+
+</div>
+
+
+<!-- Persönliche Daten -->
+
+<div class="detail-container">
+
+    <h3>Persönliche Daten</h3>
+
+    <table class="kontroll-tabelle">
+
+        <tr>
+            <th>Nachname</th>
+            <td>{{ proband.nachname }}</td>
+        </tr>
+
+        <tr>
+            <th>Vorname</th>
+            <td>{{ proband.vorname }}</td>
+        </tr>
+
+        <tr>
+            <th>Geschlecht</th>
+
+            <td>
+                {% if proband.geschlecht == "m" %}
+                    Männlich
+                {% elif proband.geschlecht == "w" %}
+                    Weiblich
+                {% elif proband.geschlecht == "d" %}
+                    Divers
+                {% else %}
+                    Unbekannt
+                {% endif %}
+            </td>
+        </tr>
+
+         <tr>
+            <th>Straße</th>
+            <td>{{ proband.strasse or "Keine Angabe" }}</td>
+        </tr>
+
+        <tr>
+            <th>Postleitzahl</th>
+            <td>{{ proband.plz or "Keine Angabe" }}</td>
+        </tr>
+
+        <tr>
+            <th>Ort</th>
+            <td>{{ proband.ort or "Keine Angabe" }}</td>
+        </tr>
+        
+    </table>
+
+</div>
+
+
+<!-- Erfassungsinformationen -->
+
+<div class="detail-container">
+
+    <h3>Erfassungsinformationen</h3>
+
+    <table class="kontroll-tabelle">
+
+        <tr>
+            <th>Erfasst von</th>
+            <td>{{ proband.erfasst_von or "Keine Angabe" }}</td>
+        </tr>
+
+        <tr>
+            <th>Erfasst am</th>
+
+            <td>
+                {% if proband.erfasst_am %}
+                    {{ proband.erfasst_am.strftime(
+                        "%d.%m.%Y um %H:%M Uhr"
+                    ) }}
+                {% else %}
+                    Keine Angabe
+                {% endif %}
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+<!-- Klinische Studiendaten -->
+
+<div class="detail-container">
+
+    <h3>Case Report Forms (CRF)</h3>
+
+    {% if crfs %}
+
+    <div class="table-container">
+
+        <table class="probanden-table">
+
+            <thead>
+                <tr>
+                    <th>CRF-ID</th>
+                    <th>Studie</th>
+                    <th>Körpergröße</th>
+                    <th>Körpergewicht</th>
+                    <th>Behandlungsgruppe</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for crf in crfs %}
+
+                <tr>
+
+                    <td>{{ crf.crf_id }}</td>
+
+                    <td>{{ crf.studien_abkuerzung }}</td>
+
+                    <td>{{ crf.koerpergroesse }} cm</td>
+
+                    <td>{{ crf.koerpergewicht }} kg</td>
+
+                    <td>{{ crf.behandlungsgruppe }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p class="meldung">
+            Für diesen Probanden wurden noch
+            keine klinischen Basisdaten erfasst.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Navigation -->
+
+<div class="action-menu">
+
+    <a class="btn"
+       href="{{ url_for('probanden') }}">
+        Zurück zur Probandenübersicht
+    </a>
+
+    <a class="btn-secondary"
+       href="{{ url_for('dashboard') }}">
+        Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

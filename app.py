@@ -244,7 +244,8 @@ def probanden():
         standort=standort_id
     )
 
-
+# probanden_neu Route mit HTTP-Methode GET und POST. 
+# Hier werden die Daten des neuen Probanden erfasst und in der Session gespeichert, bevor sie in der Datenbank gespeichert werden.
 @app.route("/probanden/neu", methods=["GET", "POST"])
 @studienarzt_required
 def proband_neu():
@@ -258,9 +259,6 @@ def proband_neu():
             "vorname": request.form.get(
                 "vorname", "").strip(),
 
-            "alter": request.form.get(
-                "alter", type=int),
-
             "geschlecht": request.form.get(
                 "geschlecht"),
 
@@ -271,21 +269,14 @@ def proband_neu():
                 "plz", "").strip(),
 
             "ort": request.form.get(
-                "ort", "").strip(),
-
-            "telefon": request.form.get(
-                "telefon", "").strip(),
-
-            "email": request.form.get(
-                "email", "").strip()
+                "ort", "").strip()
         }
 
-        # Eingaben überprüfen # Enthält keine INSERT Anweisung. Die Daten weerden nur in der Session gespeichert, um sie später zu überprüfen und zu speichern.
+        # Eingaben überprüfen 
+        # Enthält keine INSERT Anweisung. Die Daten weerden nur in der Session gespeichert, um sie später zu überprüfen und zu speichern.
         if (
             not daten["nachname"]
             or not daten["vorname"]
-            or daten["alter"] is None
-            or not 0 <= daten["alter"] <= 120
             or daten["geschlecht"] not in
                 ("m", "w", "d", "unbekannt")
             or not daten["plz"]
@@ -310,6 +301,8 @@ def proband_neu():
     )
 
 
+# probanden_pruefen Route mit HTTP-Methode GET und POST.
+# Hier werden die Daten des neuen Probanden überprüft und in der Datenbank gespeichert,
 @app.route("/probanden/pruefen", methods=["GET", "POST"])
 @studienarzt_required
 def proband_pruefen():
@@ -362,18 +355,16 @@ def proband_pruefen():
                     pseudonym,
                     nachname,
                     vorname,
-                    `alter`,
                     geschlecht,
                     strasse,
                     plz,
                     ort,
-                    telefon,
-                    email,
-                    erfasst_von
+                    erfasst_von, 
+                    erfasst_am
                 )
-                VALUES (
-                    %s, %s, %s, %s, %s, %s,
-                    %s, %s, %s, %s, %s
+                
+               VALUES (
+                    %s, %s, %s, %s, %s, %s, %s, %s, NOW()
                 )
             """
 
@@ -381,14 +372,11 @@ def proband_pruefen():
                 pseudonym,
                 daten["nachname"],
                 daten["vorname"],
-                daten["alter"],
                 daten["geschlecht"],
                 daten["strasse"],
                 daten["plz"],
                 daten["ort"],
-                daten["telefon"],
-                daten["email"],
-                username
+                username,
             ))
 
             db.commit()

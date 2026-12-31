@@ -9,103 +9,114 @@
 
     <h2>Neuen Probanden erfassen</h2>
 
+    <p>Bitte geben Sie die Stammdaten ein.</p>
+
     <form action="{{ url_for('proband_neu') }}"
           method="POST">
 
-        <h3>Persönliche Daten</h3>
+        <h3>Identitätsdaten</h3>
 
         <div class="form-grid">
 
             <div class="form-group">
-                <label>Nachname</label>
-                <input type="text" name="nachname"
-                       maxlength="100"
-                       value="{{ daten.get('nachname', '') }}"
+                <label for="nachname">Nachname</label>
+
+                <input type="text"
+                       id="nachname"
+                       name="nachname"
                        required>
             </div>
 
             <div class="form-group">
-                <label>Vorname</label>
-                <input type="text" name="vorname"
-                       maxlength="100"
-                       value="{{ daten.get('vorname', '') }}"
+                <label for="vorname">Vorname</label>
+
+                <input type="text"
+                       id="vorname"
+                       name="vorname"
                        required>
             </div>
 
             <div class="form-group">
-                <label>Geschlecht</label>
+                <label for="geschlecht">Geschlecht</label>
 
-                <select name="geschlecht" required>
+                <select id="geschlecht"
+                        name="geschlecht"
+                        required>
 
-                    {% for wert, text in [
-                        ('m', 'Männlich'),
-                        ('w', 'Weiblich'),
-                        ('d', 'Divers'),
-                        ('unbekannt', 'Unbekannt')
-                    ] %}
-
-                    <option value="{{ wert }}"
-                        {% if daten.get('geschlecht') == wert %}
-                            selected
-                        {% endif %}>
-                        {{ text }}
+                    <option value="">
+                        Bitte auswählen
                     </option>
 
-                    {% endfor %}
-                <input type="number" name="alter"
-                       min="0" max="120"
-                       value="{{ daten.get('alter', '') }}"
+                    <option value="m">Männlich</option>
+                    <option value="w">Weiblich</option>
+                    <option value="d">Divers</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="strasse">Strasse</label>
+
+                <input type="text"
+                       id="strasse"
+                       name="strasse"
                        required>
             </div>
 
             <div class="form-group">
-                <label>Strasse</label>
-                <input type="text" name="strasse"
-                       maxlength="150"
-                       value="{{ daten.get('strasse', '') }}">
+                <label for="plz">PLZ</label>
 
-
-
-            </div>
-
-        <h3>Adresse und Kontaktdaten</h3>
-
-        <div class="form-grid">
-
-            <div class="form-group">
-                <label>Straße und Hausnummer</label>
-                <input type="text" name="strasse"
-                       maxlength="150"
-                       value="{{ daten.get('strasse', '') }}">
-            </div>
-
-            <div class="form-group">
-                <label>Postleitzahl</label>
-                <input type="text" name="plz"
-                       maxlength="10"
-                       value="{{ daten.get('plz', '') }}"
+                <input type="text"
+                       id="plz"
+                       name="plz"
                        required>
             </div>
 
             <div class="form-group">
-                <label>Ort</label>
-                <input type="text" name="ort"
-                       maxlength="100"
-                       value="{{ daten.get('ort', '') }}">
+                <label for="ort">Ort</label>
+
+                <input type="text"
+                       id="ort"
+                       name="ort"
+                       required>
             </div>
 
         </div>
 
-        <button type="submit">
-            Eingaben überprüfen
-        </button>
+        <h3>Studiendaten</h3>
 
-        <a href="{{ url_for('dashboard') }}">
-            Abbrechen
-        </a>
+        <div class="form-group">
+            <label>Pseudonym</label>
+
+            <input type="text"
+                   value="Wird automatisch generiert"
+                   disabled>
+        </div>
+
+        <div class="form-group">
+            <label>Studienstandort</label>
+
+            <input type="text"
+                   value="{{ session.get('standort_id') }}"
+                   disabled>
+        </div>
+
+        <div class="action-menu">
+
+            <button type="submit">
+                Proband speichern
+            </button>
+
+            <a class="btn-secondary"
+               href="{{ url_for('dashboard') }}">
+                Abbrechen
+            </a>
+
+        </div>
 
     </form>
 
 </div>
 
 {% endblock %}
+
